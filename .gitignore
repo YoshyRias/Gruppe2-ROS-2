@@ -8,6 +8,9 @@ build/
 install/
 log/
 
+# Simulation
+simulation_ws/
+
 # Colcon metadata
 .colcon/
 .colcon_install_layout

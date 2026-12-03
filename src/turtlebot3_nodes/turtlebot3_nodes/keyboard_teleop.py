@@ -75,19 +75,38 @@ class KeyboardTeleop(Node):
 
             if key == '\x1b[A':       # Up
                 self.linear = self.linear_speed * self.speed_factor
+                print(
+                    f"Linear: {self.linear:.2f} m/s | "
+                    f"Angular: {self.angular:.2f} rad/s"
+                )
 
             elif key == '\x1b[B':     # Down
                 self.linear = -self.linear_speed * self.speed_factor
+                print(
+                    f"Linear: {self.linear:.2f} m/s | "
+                    f"Angular: {self.angular:.2f} rad/s"
+                )
 
             elif key == '\x1b[D':     # Left
                 self.angular = self.angular_speed * self.speed_factor
+                print(
+                    f"Linear: {self.linear:.2f} m/s | "
+                    f"Angular: {self.angular:.2f} rad/s"
+                )
 
             elif key == '\x1b[C':     # Right
                 self.angular = -self.angular_speed * self.speed_factor
+                print(
+                    f"Linear: {self.linear:.2f} m/s | "
+                    f"Angular: {self.angular:.2f} rad/s"
+                )
 
             elif key == ' ':          # Stop
                 self.linear = 0.0
                 self.angular = 0.0
+                print(
+                    f"Roboter Stopped"
+                )
 
             elif key in ('+', '='):   # Increase speed
                 self.speed_factor = min(2.0, self.speed_factor + 0.1)
@@ -141,7 +160,8 @@ def main(args=None):
 
     finally:
         if node is not None:
-            node.stop_robot()
+            if rclpy.ok():
+                node.stop_robot()
             node.destroy_node()
 
         if rclpy.ok():
