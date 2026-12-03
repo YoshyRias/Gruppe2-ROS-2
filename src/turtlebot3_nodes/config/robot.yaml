@@ -1,0 +1,22 @@
+
+keyboard_teleop:
+  ros__parameters:
+    linear_speed: 0.2
+    angular_speed: 1.0
+
+motor_controller:
+  ros__parameters:
+    max_linear_speed: 0.22
+    max_angular_speed: 2.0
+    watchdog_timeout: 0.5
+    obstacle_distance: 0.3
+
+lidar_monitor:
+  ros__parameters:
+    scan_topic: /scan
+    odom_topic: /odom
+
+camera_viewer:
+  ros__parameters:
+    camera_topic: /camera/image_raw
+    compressed: false

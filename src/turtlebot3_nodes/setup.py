@@ -8,8 +8,10 @@ setup(
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
-            ['resource/' + package_name]),
+         ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/config',
+         ['config/simulation.yaml', 'config/robot.yaml']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -24,6 +26,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'keyboard_teleop = turtlebot3_nodes.keyboard_teleop:main',
+            'lidar_monitor = turtlebot3_nodes.lidar_monitor:main',
         ],
     },
 )
